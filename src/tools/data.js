@@ -57,7 +57,7 @@ export function registerDataTools(server) {
 
   server.tool('data_get_pine_labels', 'Read text labels drawn by Pine Script indicators (label.new). Returns text and price pairs. Only indicators visible on the chart can be read. Use study_filter to target a specific indicator.', {
     study_filter: z.string().optional().describe('Substring to match study name. Omit for all.'),
-    max_labels: z.coerce.number().optional().describe('Max labels per study (default 50). Set higher if you need all.'),
+    max_labels: z.coerce.number().optional().describe('Max labels per study (default 500). Set lower to save context.'),
     verbose: z.coerce.boolean().optional().describe('Return raw label data with IDs, colors, positions (default false — returns only text + price)'),
   }, async ({ study_filter, max_labels, verbose }) => {
     try { return jsonResult(await core.getPineLabels({ study_filter, max_labels, verbose })); }

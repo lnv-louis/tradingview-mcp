@@ -1,6 +1,6 @@
 # TradingView MCP — Claude Instructions
 
-68 tools for reading and controlling a live TradingView Desktop chart via CDP (port 9222).
+85 tools for reading and controlling a live TradingView Desktop chart via CDP (port 9222).
 
 ## Decision Tree — Which Tool When
 
@@ -93,7 +93,7 @@ These tools can return large payloads. Follow these rules to avoid context bloat
 3. Leave `verbose` off on pine tools unless the user asks for raw drawing data with IDs/colors
 4. **Avoid calling `pine_get_source`** on complex scripts — it can return 200KB+. Only read if you need to edit the code.
 5. **Avoid calling `data_get_indicator`** on protected/encrypted indicators — their inputs are encoded blobs. Use `data_get_study_values` instead for current values.
-6. **Use `capture_screenshot`** for visual context instead of pulling large datasets — a screenshot is ~300KB but gives you the full visual picture
+6. **Use `capture_screenshot`** for visual context instead of pulling large datasets: it saves the image to `screenshots/` and returns only the file path (~300 bytes)
 7. **Call `chart_get_state` once** at the start to get entity IDs, then reference them — don't re-call repeatedly
 8. **Cap your OHLCV requests** — `count: 20` for quick analysis, `count: 100` for deeper work, `count: 500` only when specifically needed
 
@@ -103,7 +103,7 @@ These tools can return large payloads. Follow these rules to avoid context bloat
 | `quote_get` | ~200 bytes |
 | `data_get_study_values` | ~500 bytes (all indicators) |
 | `data_get_pine_lines` | ~1-3 KB per study (deduplicated levels) |
-| `data_get_pine_labels` | ~2-5 KB per study (capped at 50) |
+| `data_get_pine_labels` | ~2-5 KB per study (capped at 500 by default) |
 | `data_get_pine_tables` | ~1-4 KB per study (formatted rows) |
 | `data_get_pine_boxes` | ~1-2 KB per study (deduplicated zones) |
 | `data_get_ohlcv` (summary) | ~500 bytes |
@@ -118,7 +118,7 @@ These tools can return large payloads. Follow these rules to avoid context bloat
 - `chart_manage_indicator` requires **full indicator names**: "Relative Strength Index" not "RSI", "Moving Average Exponential" not "EMA", "Bollinger Bands" not "BB"
 - Screenshots save to `screenshots/` directory with timestamps
 - OHLCV capped at 500 bars, trades at 20 per request
-- Pine labels capped at 50 per study by default (pass `max_labels` to override)
+- Pine labels capped at 500 per study by default (pass `max_labels` to override)
 
 ## Architecture
 
