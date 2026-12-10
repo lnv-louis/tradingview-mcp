@@ -3,7 +3,7 @@ import { jsonResult } from './_format.js';
 import * as core from '../core/chart.js';
 
 export function registerChartTools(server) {
-  server.tool('chart_get_state', 'Get current chart state (symbol, timeframe, chart type, indicators)', {}, async () => {
+  server.tool('chart_get_state', 'Get current chart state: symbol, timeframe, chart type, and every study with its entity ID. Other tools (data_get_indicator, indicator_set_inputs, chart_manage_indicator remove) take these entity IDs; they stay valid for the session, so call this once and reuse them.', {}, async () => {
     try { return jsonResult(await core.getState()); }
     catch (err) { return jsonResult({ success: false, error: err.message }, true); }
   });

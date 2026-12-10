@@ -76,8 +76,4 @@ Format as a structured report:
 
 ## Step 5: Suggest Improvements
 
-Based on the analysis:
-- If win rate < 50% but profit factor > 1: suggest tighter entries
-- If max drawdown > 20%: suggest position sizing or stop loss adjustments
-- If profit factor < 1.2: suggest the strategy may need fundamental changes
-- If few trades: suggest widening the lookback or loosening entry criteria
+Tie each recommendation to the metric or trade pattern that motivates it.

@@ -23,7 +23,7 @@ export function registerDrawingTools(server) {
     catch (err) { return jsonResult({ success: false, error: err.message }, true); }
   });
 
-  server.tool('draw_clear', 'Remove all drawings from the chart', {}, async () => {
+  server.tool('draw_clear', 'Remove every drawing on the active chart, including ones the user drew by hand, not only shapes made with draw_shape. To remove one drawing use draw_remove_one.', {}, async () => {
     try { return jsonResult(await core.clearAll()); }
     catch (err) { return jsonResult({ success: false, error: err.message }, true); }
   });

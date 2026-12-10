@@ -25,48 +25,16 @@ const server = new McpServer(
   {
     instructions: `TradingView MCP — 78 tools for reading and controlling a live TradingView Desktop chart.
 
-TOOL SELECTION GUIDE — use this to pick the right tool:
-
-Reading your chart:
-- chart_get_state → get symbol, timeframe, all indicator names + entity IDs (call first)
-- data_get_study_values → get current numeric values from ALL visible indicators (RSI, MACD, BB, EMA, etc.)
-- quote_get → get real-time price snapshot (last, OHLC, volume)
-- data_get_ohlcv → get price bars. ALWAYS pass summary=true unless you need individual bars
-
-Reading custom Pine indicator output (line.new/label.new/table.new/box.new drawings):
-- data_get_pine_lines → horizontal price levels from custom indicators (deduplicated, sorted)
-- data_get_pine_labels → text annotations with prices ("PDH 24550", "Bias Long", etc.)
-- data_get_pine_tables → table data as formatted rows (session stats, analytics dashboards)
-- data_get_pine_boxes → price zones as {high, low} pairs
-- ALWAYS pass study_filter to target a specific indicator by name (e.g., study_filter="Profiler")
-- Indicators must be VISIBLE on chart for these to work
-
-Changing the chart:
-- chart_set_symbol, chart_set_timeframe, chart_set_type → change ticker/resolution/style
-- chart_manage_indicator → add/remove studies. USE FULL NAMES: "Relative Strength Index" not "RSI"
-- chart_scroll_to_date → jump to a date (ISO format)
-- indicator_set_inputs → change indicator settings (length, source, etc.)
-
-Pine Script development:
-- pine_set_source → inject code, pine_smart_compile → compile + check errors
-- pine_get_errors → read errors, pine_get_console → read log output
-- WARNING: pine_get_source can return 200KB+ for complex scripts — avoid unless editing
-
-Screenshots: capture_screenshot → regions: "full", "chart", "strategy_tester"
-Replay: replay_start → replay_step → replay_trade → replay_status → replay_stop
-Batch: batch_run → run action across multiple symbols/timeframes
-Drawing: draw_shape → horizontal_line, trend_line, rectangle, text
-Alerts: alert_create, alert_list, alert_delete
-Launch: tv_launch → auto-detect and start TradingView with CDP on any platform
-Panes: pane_list, pane_set_layout (s, 2h, 2v, 4, 6, 8), pane_focus, pane_set_symbol
-Tabs: tab_list, tab_new, tab_close, tab_switch
+Each tool's description says what it does and what it returns. Two things hold across tools:
+- Entity IDs for studies come from chart_get_state and stay valid for the session, so get them once and reuse them.
+- Drawings made by custom Pine indicators (line.new, label.new, table.new, box.new) are invisible to the ordinary data tools; the data_get_pine_* tools read them, and only from indicators that are visible on the chart.
 
 CONTEXT MANAGEMENT:
-- ALWAYS use summary=true on data_get_ohlcv
-- ALWAYS use study_filter on pine tools when you know which indicator you want
-- NEVER use verbose=true unless user specifically asks for raw data
-- Prefer capture_screenshot for visual context over pulling large datasets
-- Call chart_get_state ONCE at start, reuse entity IDs`,
+Several tools can return large payloads:
+- Pass summary=true to data_get_ohlcv unless you need individual bars.
+- Pass study_filter to the pine tools when you know which indicator you want.
+- Leave verbose off unless the user asks for raw drawing data (IDs, colors, coordinates).
+- For visual context, a capture_screenshot is usually smaller than pulling large datasets.`,
   }
 );
 

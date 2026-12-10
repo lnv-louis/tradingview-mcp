@@ -3,12 +3,12 @@ import { jsonResult } from './_format.js';
 import * as core from '../core/pine.js';
 
 export function registerPineTools(server) {
-  server.tool('pine_get_source', 'Get current Pine Script source code from the editor', {}, async () => {
+  server.tool('pine_get_source', 'Get the current Pine Script source code from the editor. Complex scripts can return 200KB or more, so read the source only when you need to edit it; for indicator values use data_get_study_values.', {}, async () => {
     try { return jsonResult(await core.getSource()); }
     catch (err) { return jsonResult({ success: false, error: err.message }, true); }
   });
 
-  server.tool('pine_set_source', 'Set Pine Script source code in the editor', {
+  server.tool('pine_set_source', 'Replace the entire contents of the Pine Editor with the given source (opens the editor if needed). Whatever was in the editor is overwritten, not merged. Does not compile or save: follow with pine_smart_compile, and pine_save to keep it.', {
     source: z.string().describe('Pine Script source code to inject'),
   }, async ({ source }) => {
     try { return jsonResult(await core.setSource({ source })); }

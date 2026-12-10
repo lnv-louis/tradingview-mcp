@@ -5,7 +5,7 @@ description: Full Pine Script development loop — write code, compile, fix erro
 
 # Pine Script Development Loop
 
-You are developing a Pine Script indicator or strategy in TradingView. Follow this loop precisely.
+You are developing a Pine Script indicator or strategy in TradingView, using the pull, edit, push and compile loop below.
 
 ## Step 1: Understand the Goal
 
@@ -27,7 +27,7 @@ If creating new: start from scratch.
 
 ## Step 3: Write the Pine Script
 
-Write the complete script to `scripts/current.pine`. Every script MUST include:
+Write the complete script to `scripts/current.pine`. Every script must include:
 - `//@version=6` header
 - Proper `indicator()` or `strategy()` declaration
 - All user inputs with `input.*()` functions and groups
@@ -75,4 +75,4 @@ If the user wants changes:
 3. Push + compile
 4. Screenshot to verify
 
-IMPORTANT: Always compile after every change. Never claim "done" without a clean compile.
+Compile after every change, and report the script as done only after a clean compile.

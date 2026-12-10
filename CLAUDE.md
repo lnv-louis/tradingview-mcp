@@ -88,9 +88,9 @@ Use `study_filter` parameter to target a specific indicator by name substring (e
 
 These tools can return large payloads. Follow these rules to avoid context bloat:
 
-1. **Always use `summary: true` on `data_get_ohlcv`** unless you specifically need individual bars
-2. **Always use `study_filter`** on pine tools when you know which indicator you want — don't scan all studies unnecessarily
-3. **Never use `verbose: true`** on pine tools unless the user specifically asks for raw drawing data with IDs/colors
+1. Use `summary: true` on `data_get_ohlcv` unless you need individual bars
+2. Pass `study_filter` on pine tools when you know which indicator you want, rather than scanning all studies
+3. Leave `verbose` off on pine tools unless the user asks for raw drawing data with IDs/colors
 4. **Avoid calling `pine_get_source`** on complex scripts — it can return 200KB+. Only read if you need to edit the code.
 5. **Avoid calling `data_get_indicator`** on protected/encrypted indicators — their inputs are encoded blobs. Use `data_get_study_values` instead for current values.
 6. **Use `capture_screenshot`** for visual context instead of pulling large datasets — a screenshot is ~300KB but gives you the full visual picture
